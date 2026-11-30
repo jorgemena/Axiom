@@ -31,6 +31,19 @@ module tt_um_jorgemena_axiom (
     wire response_ready;
 
 // ---------------------------------------------------------
+// Internal core/host-interface signals
+
+    wire        program_write_enable;
+    wire [2:0]  program_write_address;
+    wire [15:0] program_write_data;
+    wire [3:0]  program_length;
+
+    wire        start;
+    wire        busy;
+    wire        done;
+    wire [63:0] registers_flat;
+
+// ---------------------------------------------------------
 // TinyTapeout GPIO inputs to Axiom signals map
 
     assign host_data = ui_in;             // External host data inputs
@@ -59,19 +72,54 @@ module tt_um_jorgemena_axiom (
 
 
 // ---------------------------------------------------------
-// Temporary output assignments
+// Host interface
 
-    // To-Do: Fix these values once established in the modules
-    assign device_data = 8'h00;
-    assign host_ready  = 1'b0;
-    assign device_valid = 1'b0;
+    axiom_host_interface host_interface (
+        .clk                  (clk),
+        .rst_n                (rst_n),
+
+        .host_data            (host_data),
+        .host_valid           (host_valid),
+        .host_ready           (host_ready),
+
+        .response_ready       (response_ready),
+        .device_data          (device_data),
+        .device_valid         (device_valid),
+
+        .program_write_enable (program_write_enable),
+        .program_write_address(program_write_address),
+        .program_write_data   (program_write_data),
+        .program_length       (program_length),
+
+        .start                (start),
+        .done                 (done),
+        .registers_flat       (registers_flat)
+    );
+
+// ---------------------------------------------------------
+// Processor core
+
+    axiom_core core (
+        .clk                  (clk),
+        .rst_n                (rst_n),
+
+        .program_write_enable (program_write_enable),
+        .program_write_address(program_write_address),
+        .program_write_data   (program_write_data),
+        .program_length       (program_length),
+
+        .start                (start),
+        .busy                 (busy),
+        .done                 (done),
+
+        .registers_flat       (registers_flat)
+    );
 
 // ---------------------------------------------------------
 // Unused signals
-   
-    // To-Do: connect these signals to internal modules
+
     wire _unused = &{ena, clk, rst_n, host_data,
-                     host_valid, response_ready, 1'b0};
+                     host_valid, response_ready, busy, 1'b0};
 
 endmodule
 
