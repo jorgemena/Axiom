@@ -7,6 +7,10 @@ FST ?= -fst # Use more efficient FST format
 TOPLEVEL_LANG ?= verilog
 SRC_DIR = $(PWD)/../src
 PROJECT_SOURCES = project.v
+PROJECT_SOURCES += axiom_core.sv
+PROJECT_SOURCES += axiom_alu.sv
+PROJECT_SOURCES += axiom_register_file.sv
+PROJECT_SOURCES += axiom_host_interface.sv
 
 ifneq ($(GATES),yes)
 

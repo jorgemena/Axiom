@@ -1,52 +1,52 @@
 # Tiny Tapeout project information
 project:
-  title:        ""      # Project title
-  author:       ""      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
-  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  title:        "Axiom"      
+  author:       "Jorge Mêna & Sara Batista"
+  discord:      "jorge_mna"
+  description:  "A compact, programmable mathematical co-processor that executes user-defined computational algorithms directly in dedicated hardware."
+  language:     "SystemVerilog"           
+  clock_hz:     10000000
 
-  # How many tiles your design occupies? A single tile is about 167x108 uM.
-  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
+  tiles: "1x2"
 
-  # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
+  top_module:  "tt_um_jorgemena_axiom"
 
   # List your project's source files here.
   # Source files must be in ./src and you must list each source file separately, one per line.
   # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
     - "project.v"
+    - "axiom_core.sv"
+    - "axiom_alu.sv"
+    - "axiom_register_file.sv"
+    - "axiom_host_interface.sv"
 
-# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  ui[0]: "HOST_DATA_0"
+  ui[1]: "HOST_DATA_1"
+  ui[2]: "HOST_DATA_2"
+  ui[3]: "HOST_DATA_3"
+  ui[4]: "HOST_DATA_4"
+  ui[5]: "HOST_DATA_5"
+  ui[6]: "HOST_DATA_6"
+  ui[7]: "HOST_DATA_7"
 
   # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "DEVICE_DATA_0"
+  uo[1]: "DEVICE_DATA_1"
+  uo[2]: "DEVICE_DATA_2"
+  uo[3]: "DEVICE_DATA_3"
+  uo[4]: "DEVICE_DATA_4"
+  uo[5]: "DEVICE_DATA_5"
+  uo[6]: "DEVICE_DATA_6"
+  uo[7]: "DEVICE_DATA_7"
 
   # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
+  uio[0]: "HOST_VALID"
+  uio[1]: "HOST_READY"
+  uio[2]: "DEVICE_VALID"
+  uio[3]: "RESPONSE_READY"
   uio[4]: ""
   uio[5]: ""
   uio[6]: ""
